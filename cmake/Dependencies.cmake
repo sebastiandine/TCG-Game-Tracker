@@ -112,9 +112,11 @@ if(TRACKER_BUILD_APP)
     find_package(Qt6 6.5 QUIET COMPONENTS Widgets Svg)
     if(NOT Qt6_FOUND)
         message(FATAL_ERROR
-            "Qt 6.5+ Widgets and Svg were not found. Install "
-            "mingw-w64-ucrt-x86_64-qt6-base and mingw-w64-ucrt-x86_64-qt6-svg, "
-            "or pass -DTRACKER_BUILD_APP=OFF. MSVC Qt kits are not supported.")
+            "Qt 6.5+ Widgets and Svg were not found in CMAKE_PREFIX_PATH "
+            "'${CMAKE_PREFIX_PATH}'. On Windows install "
+            "mingw-w64-ucrt-x86_64-qt6-base and mingw-w64-ucrt-x86_64-qt6-svg. "
+            "On Linux point CMAKE_PREFIX_PATH at a Qt 6.5+ kit. "
+            "Or pass -DTRACKER_BUILD_APP=OFF. MSVC Qt kits are not supported.")
     endif()
     message(STATUS "[tracker] Qt ${Qt6_VERSION} Widgets Svg")
 endif()
