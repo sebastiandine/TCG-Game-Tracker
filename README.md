@@ -1,13 +1,13 @@
 # TCG Game Tracker
 
-TCG Game Tracker is a desktop application for tracking trading-card-game results and statistics across multiple games and formats. Built with C++20 and wxWidgets.
+TCG Game Tracker is a desktop application for tracking trading-card-game results and statistics across multiple games and formats. Built with C++20 and Qt 6 Widgets.
 
 ## Technical Overview
 
-This is a C++20 project with a wxWidgets UI:
+This is a C++20 project with a Qt Widgets UI:
 
 - `core/`: domain logic, services, and infrastructure adapters
-- `ui_wx/`: wxWidgets presentation layer
+- `ui/`: Qt Widgets presentation layer
 - `app/`: executable composition root
 
 Key libraries used by the project:
@@ -47,14 +47,7 @@ On Windows: `.\build\bin\tcg-game-tracker.exe`
 ctest --test-dir build --output-on-failure
 ```
 
-### System wxWidgets (faster iteration)
-
-If you have wxWidgets 3.2 installed, skip FetchContent:
-
-```bash
-cmake -S . -B build -G Ninja -DTRACKER_USE_SYSTEM_WX=ON
-cmake --build build --parallel
-```
+Qt 6.5+ Widgets and Svg must be installed (MSYS2: `mingw-w64-ucrt-x86_64-qt6-base` and `mingw-w64-ucrt-x86_64-qt6-svg`). Pass `-DTRACKER_BUILD_APP=OFF` to configure the core tests without Qt.
 
 ## License
 

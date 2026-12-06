@@ -42,7 +42,8 @@ jobs:
             mingw-w64-ucrt-x86_64-ninja
             mingw-w64-ucrt-x86_64-make
             mingw-w64-ucrt-x86_64-ccache
-            mingw-w64-ucrt-x86_64-wxwidgets3.2-msw
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-svg
             mingw-w64-ucrt-x86_64-nsis
 
       - name: Restore Windows compiler cache
@@ -65,7 +66,6 @@ jobs:
           cmake -S . -B build -G Ninja
           -DCMAKE_BUILD_TYPE=Release
           -DTRACKER_BUILD_TESTS=ON
-          -DTRACKER_USE_SYSTEM_WX=ON
           -DTRACKER_APP_VERSION="${{ inputs.version }}"
           -DCMAKE_C_COMPILER_LAUNCHER=ccache
           -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
