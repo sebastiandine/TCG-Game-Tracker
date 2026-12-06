@@ -7,7 +7,7 @@ include(FetchContent)
 set(FETCHCONTENT_UPDATES_DISCONNECTED ON CACHE BOOL "" FORCE)
 
 # CMake 4 dropped compatibility with cmake_minimum_required(VERSION < 3.5).
-# Some pinned tags below (doctest 2.4.11, nlohmann/json 3.11.3, wxWidgets 3.2.5)
+# Some pinned tags below (doctest 2.4.11, nlohmann/json 3.11.3)
 # still ship a `cmake_minimum_required(VERSION 3.0/3.1)` and would otherwise
 # fail to configure. Override the floor for all FetchContent'd subprojects.
 if(NOT DEFINED CMAKE_POLICY_VERSION_MINIMUM)
@@ -101,32 +101,20 @@ if(TRACKER_BUILD_TESTS)
 endif()
 
 # ---------------------------------------------------------------------------
-# wxWidgets - cross-platform UI toolkit.
+# Qt 6.5+ Widgets. Shared LGPL libraries only. Not fetched.
 # ---------------------------------------------------------------------------
-if(TRACKER_USE_SYSTEM_WX)
-    message(STATUS "[tracker] Using system wxWidgets via find_package")
-    find_package(wxWidgets REQUIRED COMPONENTS core base)
-    include(${wxWidgets_USE_FILE})
-    add_library(wx::wx INTERFACE IMPORTED)
-    target_include_directories(wx::wx INTERFACE ${wxWidgets_INCLUDE_DIRS})
-    target_compile_definitions(wx::wx INTERFACE ${wxWidgets_DEFINITIONS})
-    target_link_libraries(wx::wx INTERFACE ${wxWidgets_LIBRARIES})
-else()
-    message(STATUS "[tracker] Fetching wxWidgets (slow on first configure) ...")
-    set(wxBUILD_SHARED OFF CACHE INTERNAL "")
-    set(wxBUILD_PRECOMP OFF CACHE INTERNAL "")
-    set(wxBUILD_INSTALL OFF CACHE INTERNAL "")
-    set(wxUSE_STL ON CACHE INTERNAL "")
-    set(wxUSE_GUI ON CACHE INTERNAL "")
-    FetchContent_Declare(
-        wxWidgets
-        GIT_REPOSITORY https://github.com/wxWidgets/wxWidgets.git
-        GIT_TAG        v3.2.5
-        GIT_SHALLOW    TRUE
-    )
-    FetchContent_MakeAvailable(wxWidgets)
-    if(NOT TARGET wx::wx)
-        add_library(wx::wx INTERFACE IMPORTED)
-        target_link_libraries(wx::wx INTERFACE wx::core wx::base)
+if(TRACKER_BUILD_APP)
+    if(CMAKE_CXX_COMPILER)
+        get_filename_component(_TRACKER_BIN "${CMAKE_CXX_COMPILER}" DIRECTORY)
+        get_filename_component(_TRACKER_PREFIX "${_TRACKER_BIN}" DIRECTORY)
+        list(PREPEND CMAKE_PREFIX_PATH "${_TRACKER_PREFIX}")
     endif()
+    find_package(Qt6 6.5 QUIET COMPONENTS Widgets Svg)
+    if(NOT Qt6_FOUND)
+        message(FATAL_ERROR
+            "Qt 6.5+ Widgets and Svg were not found. Install "
+            "mingw-w64-ucrt-x86_64-qt6-base and mingw-w64-ucrt-x86_64-qt6-svg, "
+            "or pass -DTRACKER_BUILD_APP=OFF. MSVC Qt kits are not supported.")
+    endif()
+    message(STATUS "[tracker] Qt ${Qt6_VERSION} Widgets Svg")
 endif()

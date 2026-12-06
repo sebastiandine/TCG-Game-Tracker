@@ -4,15 +4,15 @@ Welcome to TCG Game Tracker. This document orients you in the repository and poi
 
 ## Architecture
 
-The project is a single C++20 desktop executable built with CMake and wxWidgets.
+The project is a single C++20 desktop executable built with CMake and Qt 6 Widgets.
 
 Three first-party targets:
 
 1. **`tracker_core`** (`core/`) — domain types, services, ports, infra adapters. UI-free. Tested by `tracker_core_tests`.
-2. **`tracker_ui_wx`** (`ui_wx/`) — wxWidgets adapter. The only place that touches `wx/...` headers.
+2. **`tracker_ui`** (`ui/`) — Qt Widgets adapter. The only place that includes Qt.
 3. **`tracker`** (`app/`) — composition root. Wires concrete adapters into services and launches the UI.
 
-Dependencies point inward: `app -> ui_wx -> core`. `core` must never include a wx header.
+Dependencies point inward: `app -> ui -> core`. `core` must never include a Qt header.
 
 ## Key Boundaries
 
@@ -29,10 +29,10 @@ Dependencies point inward: `app -> ui_wx -> core`. `core` must never include a w
 
 ## Common Pitfalls
 
-- Including `wx/...` from `core/` breaks layering and tests.
-- Implicit `std::string <-> wxString` on Windows causes mojibake. Use `FromUTF8` / `ToStdString(wxConvUTF8)`.
-- Don't use `-Wconversion` — it fights wxWidgets's int IDs.
-- Theme dialogs before `ShowModal()` or they stay light in dark mode.
+- Including Qt from `core/` breaks layering and tests.
+- Implicit `std::string` conversion at the Qt boundary on Windows causes mojibake. Use `QString::fromUtf8` / `toUtf8`.
+- Don't use `-Wconversion` — it fights Qt's int sizes.
+- Don't link `tracker_warnings` on the UI library or the executable.
 
 ## Deeper Docs
 

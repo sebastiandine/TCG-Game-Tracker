@@ -21,7 +21,7 @@ SQLite headers (`sqlite3.h`) are included only in `src/infra/` translation units
 2. **JSON serde stays byte-for-byte stable.** When the C++ field name differs from the JSON key, write hand-rolled `to_json` / `from_json`. Round-trip tests in `tests/domain_json_tests.cpp` enforce this.
 3. **Path strings** that get persisted (e.g. `Configuration::dataStorage`) use `std::filesystem::path::generic_string()`, never `string()` — keeps `/` separators on Windows so JSON round-trips and tests stay portable.
 4. **Compiler warnings**: every target in this package links `tracker_warnings` `PRIVATE`. Treat warnings as errors locally during dev.
-5. **No `wx/...` includes** in headers or sources here. Verify with `rg "wx/" core/` — must be empty.
+5. **No Qt includes** in headers or sources here. Verify with `rg "#include <Q" core/` — must be empty.
 
 ## Adding a new port
 

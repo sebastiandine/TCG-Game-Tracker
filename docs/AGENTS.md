@@ -26,5 +26,5 @@ Long-form contributor documentation that lives outside the source tree.
 
 ## Anti-patterns
 
-- Don't link to external repos as the source of truth — the C++ code under `core/`, `ui_wx/`, and `app/` is the spec.
+- Don't link to external repos as the source of truth — the C++ code under `core/`, `ui/`, and `app/` is the spec.
 - Don't duplicate the per-package `AGENTS.md` content here; cross-link instead.
